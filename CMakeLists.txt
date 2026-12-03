@@ -10,11 +10,12 @@ find_package(Threads REQUIRED)
 add_executable(monitor_app SystemMonitor.cpp)
 target_link_libraries(monitor_app PRIVATE Threads::Threads)
 
-# Скачиваем и подключаем GoogleTest
+# Скачиваем и подключаем GoogleTest через Git (самый надёжный способ)
 include(FetchContent)
 FetchContent_Declare(
   googletest
-  URL https://github.com
+  GIT_REPOSITORY https://github.com
+  GIT_TAG        v1.14.0
 )
 set(gtest_force_shared_crt ON CACHE BOOL "" FORCE)
 FetchContent_MakeAvailable(googletest)
